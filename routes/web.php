@@ -7,7 +7,10 @@ use App\Http\Controllers\CashBankController;
 use App\Http\Controllers\JournalEntryController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\SupplierController;
 
 Route::get('/', function () {
     return view('frontend');
@@ -51,5 +54,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('/periode-akuntansi', AccountingPeriodController::class)->except(['show']);
     Route::resource('units', UnitController::class);
+    Route::resource('siswa', SiswaController::class);
+
+    Route::resource('produk', ProdukController::class);
+
+    Route::resource('supplier', SupplierController::class);
+
+    
 
 });
