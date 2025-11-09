@@ -29,6 +29,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'profile_photo_path', // <-- TAMBAHKAN INI
+        'profile_photo_url',
     ];
 
     /**

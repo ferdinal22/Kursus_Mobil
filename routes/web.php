@@ -7,10 +7,19 @@ use App\Http\Controllers\CashBankController;
 use App\Http\Controllers\JournalEntryController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SantriController;
+use App\Http\Controllers\MentorController;
+use App\Http\Controllers\SiswaController;
+use App\Http\Controllers\InstrukturController;
+use App\Http\Controllers\MobilController;
+use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\ProfileController;
+
+
 
 Route::get('/', function () {
     return view('frontend');
@@ -54,11 +63,35 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('/periode-akuntansi', AccountingPeriodController::class)->except(['show']);
     Route::resource('units', UnitController::class);
-    Route::resource('siswa', SiswaController::class);
 
     Route::resource('produk', ProdukController::class);
 
     Route::resource('supplier', SupplierController::class);
+
+
+    Route::resource('santri', SantriController::class);
+
+
+    Route::resource('mentor', MentorController::class);
+
+    Route::resource('siswas', SiswaController::class);
+    Route::resource('instrukturs', InstrukturController::class);
+    Route::resource('mobils', MobilController::class);
+    Route::resource('jadwal', JadwalController::class);
+    Route::resource('pembayarans', PembayaranController::class);
+ // 1. Halaman Tentang Saya
+    Route::get('/tentang-saya', [ProfileController::class, 'aboutMe'])->name('profile.about-me');
+    
+    // 2. Tampilkan Form Edit Foto
+    Route::get('/profile/edit-photo', function () {
+        return view('profile.edit_photo');
+    })->name('profile.edit-photo');
+    
+    // 3. Proses POST Upload Foto
+    Route::post('/profile/update-photo', [ProfileController::class, 'updatePhoto'])->name('profile.update-photo');
+
+
+
 
     
 

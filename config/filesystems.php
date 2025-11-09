@@ -40,11 +40,11 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+             'root' => base_path('public'), // <-- KRITIS: Ini menunjuk ke folder 'public' utama proyek!
+             'url' => env('APP_URL'),       // <-- KRITIS: URL dasar proyek Anda
             'visibility' => 'public',
-            'throw' => false,
-            'report' => false,
+             'throw' => false,
+             'report' => false,
         ],
 
         's3' => [

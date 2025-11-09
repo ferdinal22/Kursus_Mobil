@@ -8,14 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 class Siswa extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'nama_lengkap','no_hp','email','alamat','jenis_kelamin','tanggal_lahir','paket_kursus'
+    ];
 
-    protected $table = 'siswa'; 
-    protected $primaryKey = 'nim'; 
-    public $incrementing = false; 
-    protected $keyType = 'string'; 
+    public function jadwals()
+    {
+        return $this->hasMany(Jadwal::class, 'siswa_id');
+    }
 
-    public $timestamps = false;
-
-
-    protected $fillable = ['nim', 'nama', 'no_hp', 'alamat'];
+    public function pembayarans()
+    {
+        return $this->hasMany(Pembayaran::class, 'siswa_id');
+    }
 }
